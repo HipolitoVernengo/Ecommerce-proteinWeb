@@ -9,31 +9,48 @@ import AdminUsers from "./pages/admin/users/AdminUsers";
 import ProductDetail from "./pages/product-detail/ProductDetail";
 import Layout from "./layout/Layout";
 import Login from "./pages/login/Login";
-import Register from "./pages/register/Register"
-
-
+import Register from "./pages/register/Register";
+import ProtectedRoute from "./components/protected-route/ProtectedRoute";
+import PaymentSuccess from "./pages/payment/PaymentSuccess";
+import PaymentFailure from "./pages/payment/PaymentFailure";
+import PaymentPending from "./pages/payment/PaymentPending";
 
 export default function App() {
+    return (
+        <>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
-  return (
-    <>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element = {<Register />} />
-      
-        <Route element ={<Layout/>}>
-            <Route path="/" element={<Home />}/>
-            <Route path="/contact" element = {<Contact />} />
-            <Route path="/about" element= {<About />} />
-            <Route path="/products" element= {<Products />} />
-            <Route path="/admin/products" element = {<AdminProducts />} />
-            <Route path="/admin/users" element = {<AdminUsers />} />
-            <Route path="/product-detail/:id" element = {<ProductDetail />} />
+                <Route element={<Layout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route
+                        path="/admin/products"
+                        element={
+                            <ProtectedRoute requiredRole="admin">
+                                <AdminProducts />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin/users"
+                        element={
+                            <ProtectedRoute requiredRole="admin">
+                                <AdminUsers />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route path="/product-detail/:id" element={<ProductDetail />} />
+                    <Route path="/payment/success" element={<PaymentSuccess />} />
+                    <Route path="/payment/failure" element={<PaymentFailure />} />
+                    <Route path="/payment/pending" element={<PaymentPending />} />
 
-            <Route path="*" element= {<h1>NOT FOUND 404</h1>} />
-          </Route>
-
-        </Routes>
-    </>
-  )
+                    <Route path="*" element={<h1>NOT FOUND 404</h1>} />
+                </Route>
+            </Routes>
+        </>
+    );
 }

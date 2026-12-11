@@ -5,6 +5,10 @@ import ProductContainer from "../../components/product-container/ProductContaine
 import { Link } from "react-router";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import bannerImg from "../../assets/images/leo_nutreko_elements_s1_h1.webp";
+import carouselImg1 from "../../assets/images/carousel-image1.jpeg";
+import carouselImg2 from "../../assets/images/carousel-image2.jpeg";
+import carouselImg3 from "../../assets/images/carousel-image3.jpeg";
 
 export default function Home() {
 
@@ -19,7 +23,7 @@ useEffect(() => {
     return (
         <main className="main-container">
             <section className="banner mt-4">
-                <img src="./src/assets/images/leo_nutreko_elements_s1_h1.webp" alt="banner" />
+                <img src={bannerImg} alt="banner" />
                 <div className="banner-sentence-container">
                     <p className="banner-sentence">
                         <span>ELEVATE </span>
@@ -78,21 +82,21 @@ useEffect(() => {
                         <div className="carousel-inner">
                             <div className="carousel-item active">
                                 <img
-                                    src="./src/assets/images/carousel-image3.jpeg"
+                                    src={carouselImg3}
                                     className="d-block w-100"
                                     alt="image-protein"
                                 />
                             </div>
                             <div className="carousel-item">
                                 <img
-                                    src="./src/assets/images/carousel-image2.jpeg"
+                                    src={carouselImg2}
                                     className="d-block w-100"
                                     alt="image-protein"
                                 />
                             </div>
                             <div className="carousel-item">
                                 <img
-                                    src="./src/assets/images/carousel-image1.jpeg"
+                                    src={carouselImg1}
                                     className="d-block w-100"
                                     alt="image-protein"
                                 />

@@ -1,0 +1,146 @@
+.table-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.order-container {
+    &.sidebar {
+        padding: 1.5rem 1.25rem;
+        position: fixed;
+        background-color: #1f2937;
+        color: #ffffff;
+        top: 0;
+        right: -460px;
+        height: 100vh;
+        z-index: 1200;
+        width: 400px;
+        max-width: 92vw;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: right 0.3s ease-in-out;
+        box-shadow: -8px 0 24px rgb(0 0 0 / 35%);
+    }
+
+    &.active {
+        right: 0;
+    }
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgb(255 255 255 / 15%);
+    padding-bottom: 0.75rem;
+
+    h2 {
+        margin: 0;
+        font-size: 1.35rem;
+    }
+}
+
+.close-cart-btn {
+    background: transparent;
+    color: #fff;
+    font-size: 1.35rem;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.empty-cart-msg {
+    color: #d1d5db;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.order-items-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+}
+
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgb(255 255 255 / 8%);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    flex: 1;
+
+    h4 {
+        margin: 0 0 4px;
+        font-size: 0.95rem;
+        text-transform: capitalize;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #d1d5db;
+    }
+
+    .cart-item-subtotal {
+        color: var(--accent-color);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+}
+
+.remove-item-btn {
+    background-color: #ef4444;
+    color: #fff;
+    padding: 6px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.order-footer {
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+}
+
+.order-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    button {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+    }
+}
+
+.btn-cart-primary {
+    background-color: var(--accent-color);
+}
+
+.btn-cart-mp {
+    background-color: #009ee3;
+}
+
+.btn-cart-clear {
+    background-color: #4b5563;
+}

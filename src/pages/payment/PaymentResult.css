@@ -1,0 +1,53 @@
+.payment-result-container {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.payment-result-card {
+    max-width: 520px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    background-color: var(--header-footer-color);
+    color: var(--secondary-color);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 20%);
+}
+
+.payment-icon {
+    font-size: 3.5rem;
+}
+
+.payment-icon.success {
+    color: #22c55e;
+}
+
+.payment-icon.failure {
+    color: #ef4444;
+}
+
+.payment-icon.pending {
+    color: #f59e0b;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.payment-btn {
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
